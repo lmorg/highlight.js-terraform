@@ -20,11 +20,11 @@
 - [x] Configure language metadata (name, aliases, case-sensitivity)
 
 ## 3. Implement Syntax Highlighting Patterns
-- [ ] Handle attribute-value pairs (e.g., `name = "value"`)
-- [ ] Highlight string templates and heredoc syntax
-- [ ] Capture variable references and function calls
-- [ ] Handle nested blocks and curly brace matching
-- [ ] Set relevance scores for auto-detection
+- [x] Handle attribute-value pairs (e.g., `name = "value"`)
+- [x] Highlight string templates and heredoc syntax
+- [x] Capture variable references and function calls
+- [x] Handle nested blocks and curly brace matching
+- [x] Set relevance scores for auto-detection
 
 ## 4. Create Test Files (`test/`)
 - [ ] Create sample Terraform configurations covering:
