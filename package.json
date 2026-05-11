@@ -1,0 +1,38 @@
+{
+  "name": "highlight-js-terraform",
+  "version": "1.0.0",
+  "description": "Terraform language support for highlight.js",
+  "main": "src/terraform.js",
+  "types": "src/terraform.d.ts",
+  "scripts": {
+    "test": "node test/test.js",
+    "dev": "node test/test.js --watch"
+  },
+  "keywords": [
+    "highlight.js",
+    "terraform",
+    "syntax",
+    "highlighting",
+    "hljs",
+    "language"
+  ],
+  "author": "Your Name",
+  "license": "BSD-3-Clause",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/highlight-js-terraform.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/highlight-js-terraform/issues"
+  },
+  "homepage": "https://github.com/yourusername/highlight-js-terraform",
+  "peerDependencies": {
+    "highlight.js": "^11.0.0"
+  },
+  "devDependencies": {
+    "highlight.js": "^11.8.0"
+  },
+  "engines": {
+    "node": ">=12.0.0"
+  }
+}
