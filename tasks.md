@@ -42,10 +42,10 @@
 - [x] Add contributing guidelines
 
 ## 6. Testing & Validation
-- [ ] Write test/validation script to highlight sample code
-- [ ] Verify accurate highlighting of all language elements
-- [ ] Test language auto-detection
-- [ ] Validate with highlight.js integration
+- [x] Write test/validation script to highlight sample code
+- [x] Verify accurate highlighting of all language elements
+- [x] Test language auto-detection
+- [x] Validate with highlight.js integration
 
 ## 7. Integration & Distribution
 - [ ] Test with highlight.js library (both import methods)
