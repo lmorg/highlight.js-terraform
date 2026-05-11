@@ -27,13 +27,13 @@
 - [x] Set relevance scores for auto-detection
 
 ## 4. Create Test Files (`test/`)
-- [ ] Create sample Terraform configurations covering:
-  - [ ] Basic resource declarations
-  - [ ] Variable and output definitions
-  - [ ] Module usage
-  - [ ] Comments and strings with interpolation
-  - [ ] Complex nested structures
-  - [ ] Edge cases (escaped characters, special syntax)
+- [x] Create sample Terraform configurations covering:
+  - [x] Basic resource declarations
+  - [x] Variable and output definitions
+  - [x] Module usage
+  - [x] Comments and strings with interpolation
+  - [x] Complex nested structures
+  - [x] Edge cases (escaped characters, special syntax)
 
 ## 5. Create Documentation
 - [ ] Write `README.md`: Usage instructions, examples, features
