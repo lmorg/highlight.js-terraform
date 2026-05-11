@@ -36,10 +36,10 @@
   - [x] Edge cases (escaped characters, special syntax)
 
 ## 5. Create Documentation
-- [ ] Write `README.md`: Usage instructions, examples, features
-- [ ] Add installation guidelines
-- [ ] Include browser and Node.js usage examples
-- [ ] Add contributing guidelines
+- [x] Write `README.md`: Usage instructions, examples, features
+- [x] Add installation guidelines
+- [x] Include browser and Node.js usage examples
+- [x] Add contributing guidelines
 
 ## 6. Testing & Validation
 - [ ] Write test/validation script to highlight sample code

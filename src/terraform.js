@@ -1,286 +1,270 @@
-export default function(hljs) {
+function terraform(hljs) {
+  const BUILT_INS = [
+    'abs',
+    'abspath',
+    'alltrue',
+    'anytrue',
+    'base64decode',
+    'base64encode',
+    'base64gzip',
+    'bcrypt',
+    'can',
+    'ceil',
+    'chomp',
+    'chunklist',
+    'cidrhost',
+    'cidrnetmask',
+    'cidrsubnet',
+    'coalesce',
+    'coalescelist',
+    'compact',
+    'concat',
+    'contains',
+    'csvdecode',
+    'dirname',
+    'distinct',
+    'element',
+    'endswith',
+    'file',
+    'filebase64',
+    'filebase64sha256',
+    'filebase64sha512',
+    'fileexists',
+    'fileset',
+    'filesha1',
+    'filesha256',
+    'filesha512',
+    'flatten',
+    'floor',
+    'format',
+    'formatdate',
+    'formatlist',
+    'fromjson',
+    'getenv',
+    'indent',
+    'index',
+    'join',
+    'jsondecode',
+    'jsonencode',
+    'keys',
+    'length',
+    'lookup',
+    'lower',
+    'max',
+    'merge',
+    'min',
+    'parseint',
+    'pow',
+    'range',
+    'reduce',
+    'regex',
+    'regexall',
+    'replace',
+    'reverse',
+    'setintersection',
+    'setproduct',
+    'setsubtract',
+    'setunion',
+    'sha1',
+    'sha256',
+    'sha512',
+    'signum',
+    'slice',
+    'sort',
+    'split',
+    'startswith',
+    'strcontains',
+    'substr',
+    'sum',
+    'timestamp',
+    'title',
+    'tolist',
+    'tomap',
+    'tonumber',
+    'toset',
+    'tostring',
+    'transpose',
+    'trimspace',
+    'trimprefix',
+    'trimsuffix',
+    'try',
+    'upper',
+    'urlencode',
+    'uuid',
+    'values',
+    'yamldecode',
+    'yamlencode',
+    'zipmap'
+  ];
+
   const KEYWORDS = {
+    $pattern: /[A-Za-z_][0-9A-Za-z_-]*/,
     keyword: [
-      'resource',
+      'check',
       'data',
-      'variable',
-      'output',
+      'dynamic',
+      'import',
       'locals',
       'module',
-      export default function(hljs) {
-        const KEYWORDS = {
-          keyword: [
-            'resource',
-            'data',
-            'variable',
-            'output',
-            'locals',
-            'module',
-            'terraform',
-            'provider',
-            'backend',
-            'required_providers',
-            'required_version',
-            'dynamic',
-            'moved',
-            'import',
-          ],
-          type: [
-            'string',
-            'number',
-            'bool',
-            'list',
-            'map',
-            'object',
-            'tuple',
-            'set',
-            'any',
-          ],
-          literal: [
-            'true',
-            'false',
-            'null',
-          ],
-        };
+      'moved',
+      'output',
+      'provider',
+      'removed',
+      'resource',
+      'run',
+      'terraform',
+      'variable'
+    ],
+    literal: ['false', 'null', 'true'],
+    type: ['any', 'bool', 'list', 'map', 'number', 'object', 'set', 'string', 'tuple'],
+    built_in: BUILT_INS,
+    _relevance_only: [
+      'count',
+      'depends_on',
+      'for_each',
+      'lifecycle',
+      'provisioner',
+      'required_providers',
+      'required_version'
+    ]
+  };
+
+  const COMMENT_MODES = [
+    hljs.HASH_COMMENT_MODE,
+    hljs.C_LINE_COMMENT_MODE,
+    hljs.COMMENT('/\\*', '\\*/')
+  ];
+
+  const NUMBER = {
+    scope: 'number',
+    variants: [
+      { begin: /\b\d[\d_]*\.[\d_]+(?:[eE][+-]?\d+)?\b/ },
+      { begin: /\b\d[\d_]*(?:[eE][+-]?\d+)?\b/ }
+    ],
+    relevance: 0
+  };
+
+  const REFERENCE_PREFIX = {
+    scope: 'variable.language',
+    match: /\b(?:count|data|each|local|module|path|self|terraform|var)\b/,
+    relevance: 8
+  };
+
+  const INTERPOLATION = {
+    scope: 'subst',
     begin: /\$\{/,
-        // String interpolation with variable/function references
-        const STRING_INTERPOLATION = {
-          scope: 'variable',
-          begin: /\$\{/,
-          end: /\}/,
-          contains: [
-            {
-              scope: 'variable.language',
-              match: /\b(?:self|each|count|local|module|data|resource|var)\b/,
-              relevance: 10,
-            },
-            {
-              scope: 'function',
-              match: /\b(?:abs|abspath|alltrue|anytrue|base64decode|base64encode|base64gzip|bcrypt|can|ceil|chomp|chunklist|cidrhost|cidrnetmask|cidrsubnet|coalesce|coalescelist|compact|concat|contains|csvdecode|dirname|distinct|element|endswith|file|filebase64|filebase64sha256|filebase64sha512|fileexists|fileset|filesha1|filesha256|filesha512|flatten|floor|format|formatdate|formatlist|fromjson|fromlocaltime|getenv|glob|group|groupby|has|hashbase64|hashfile|htmlescape|indent|index|indexof|int|isempty|isnan|isinfinite|isnumber|isstring|islist|ismap|isobject|istrue|isfalse|isnull|join|jsonencode|jsondecode|keys|length|log|lookup|lower|ltrimstr|max|merge|min|mod|one|parseint|pow|pow10|product|range|reduce|regex|regexall|replace|reverse|round|rtrimstr|sensitive|setintersection|setproduct|setsubtract|setunion|sha1|sha256|sha512|signum|slice|sort|split|startswith|substr|sum|tolist|tomap|tonumber|toset|tostring|toupper|transpose|try|unique|upper|values|zipmap)\b/,
-              relevance: 8,
-            },
-            {
-              scope: 'operator',
-              match: /[.*\[\]]/,
-            },
-            {
-              scope: 'string',
-              match: /"[^"]*"/,
-            },
-            {
-              scope: 'number',
-              match: /\b\d+(?:\.\d+)?\b/,
-            },
-          ],
-        };
-      },
-        // Double-quoted strings with interpolation support
-        const DOUBLE_QUOTED_STRING = {
-          scope: 'string',
-          begin: '"',
-          end: '"',
-          contains: [
-            {
-              scope: 'string.escape',
-              match: /\\./,
-            },
-            STRING_INTERPOLATION,
-          ],
-        };
-      },
-        // Heredoc strings
-        const HEREDOC = {
-          scope: 'string',
-          begin: /<<-?([A-Z_][A-Z0-9_]*)/,
-          end: /^\s*\1$/m,
-          contains: [
-            {
-              scope: 'string.escape',
-              match: /\\./,
-            },
-            STRING_INTERPOLATION,
-          ],
-        };
-      },
-        // Numbers (integer and float)
-        const NUMBER = {
-          scope: 'number',
-          match: /\b(?:\d+\.\d+|\d+)\b/,
-        };
-    end: /(?=\{|$)/,
-        // Built-in function calls with parameter highlighting
-        const FUNCTION_CALL = {
-          scope: 'function',
-          begin: /\b(?:abs|abspath|alltrue|anytrue|base64decode|base64encode|base64gzip|bcrypt|can|ceil|chomp|chunklist|cidrhost|cidrnetmask|cidrsubnet|coalesce|coalescelist|compact|concat|contains|csvdecode|dirname|distinct|element|endswith|file|filebase64|filebase64sha256|filebase64sha512|fileexists|fileset|filesha1|filesha256|filesha512|flatten|floor|format|formatdate|formatlist|fromjson|fromlocaltime|getenv|glob|group|groupby|has|hashbase64|hashfile|htmlescape|indent|index|indexof|int|isempty|isnan|isinfinite|isnumber|isstring|islist|ismap|isobject|istrue|isfalse|isnull|join|jsonencode|jsondecode|keys|length|log|lookup|lower|ltrimstr|max|merge|min|mod|one|parseint|pow|pow10|product|range|reduce|regex|regexall|replace|reverse|round|rtrimstr|sensitive|setintersection|setproduct|setsubtract|setunion|sha1|sha256|sha512|signum|slice|sort|split|startswith|substr|sum|tolist|tomap|tonumber|toset|tostring|toupper|transpose|try|unique|upper|values|zipmap)(?=\()/,
-          relevance: 10,
-        };
-    scope: 'attr',
-        // Attribute-value pairs (e.g., name = "value")
-        const ATTRIBUTE_VALUE_PAIR = {
-          match: /\b([a-z_][a-z0-9_]*)\s*=(?!=)/,
-          scope: 'attr',
-          relevance: 5,
-        };
     end: /\}/,
-        // Variable/data references (e.g., var.foo, data.aws_instance.example.id)
-        const RESOURCE_REFERENCE = {
-          scope: 'variable.language',
-          match: /\b(?:var|local|module|data|resource|aws_|google_|azurerm_|kubernetes_|null_|random_|time_|tls_|vault_)\.[a-z_][a-z0-9_]*(?:\.[a-z_][a-z0-9_]*)*\b/i,
-          relevance: 10,
-        };
-        contains: ['self'],
-        // Block structures (resource, data, module, variable, output, etc.)
-        const BLOCK = {
-          scope: 'punctuation',
-          begin: /\{/,
-          end: /\}/,
-          contains: [
-            'self',
-            hljs.HASH_COMMENT_MODE,
-            {
-              scope: 'comment',
-              begin: /\/\//,
-              end: /$/,
-            },
-            hljs.COMMENT('/\\*', '\\*/', {
-              contains: [
-                {
-                  scope: 'doc',
-                  match: /@\w+/,
-                },
-              ],
-            }),
-            DOUBLE_QUOTED_STRING,
-            HEREDOC,
-            NUMBER,
-            FUNCTION_CALL,
-            RESOURCE_REFERENCE,
-            ATTRIBUTE_VALUE_PAIR,
-            {
-              scope: 'punctuation',
-              match: /[=\[\]\(\),]/,
-            },
-            {
-              scope: 'operator',
-              match: /[+\-*/%<>=!&|?:~]/,
-            },
-            {
-              scope: 'keyword',
-              match: /\b(?:for_each|count|depends_on|lifecycle|sensitive|dynamic|moved|import)\b/,
-              relevance: 8,
-            },
-          ],
-        };
-      hljs.HASH_COMMENT_MODE,
+    keywords: KEYWORDS,
+    contains: [
+      REFERENCE_PREFIX,
+      NUMBER,
       {
-        scope: 'comment',
-        begin: /\/\//,
-        end: /$/,
+        scope: 'function',
+        begin: /\b[A-Za-z_][0-9A-Za-z_]*\s*(?=\()/,
+        relevance: 0
+      }
+    ].concat(COMMENT_MODES)
+  };
+
+  const QUOTED_STRING = {
+    scope: 'string',
+    begin: /"/,
+    end: /"/,
+    contains: [hljs.BACKSLASH_ESCAPE, INTERPOLATION]
+  };
+
+  const HEREDOC = {
+    scope: 'string',
+    begin: /<<-?[A-Za-z_][0-9A-Za-z_]*/,
+    end: /^[ \t]*[A-Za-z_][0-9A-Za-z_]*$/,
+    contains: [INTERPOLATION],
+    relevance: 10
+  };
+
+  const FUNCTION_CALL = {
+    scope: 'function',
+    begin: /\b[A-Za-z_][0-9A-Za-z_]*\s*(?=\()/,
+    relevance: 0
+  };
+
+  const ATTRIBUTE = {
+    scope: 'attr',
+    match: /\b[A-Za-z_][0-9A-Za-z_-]*(?=\s*=)/,
+    relevance: 0
+  };
+
+  const BLOCK_HEADER = {
+    begin: /\b(?:check|data|dynamic|import|locals|module|moved|output|provider|removed|resource|run|terraform|variable)\b/,
+    end: /\{/,
+    excludeEnd: true,
+    keywords: KEYWORDS,
+    relevance: 10,
+    contains: [
+      {
+        scope: 'title',
+        begin: /"/,
+        end: /"/,
+        contains: [hljs.BACKSLASH_ESCAPE]
       },
-      hljs.COMMENT('/\\*', '\\*/', {
-        contains: [
-          {
-            scope: 'doc',
-            match: /@\w+/,
-          return {
-            name: 'Terraform',
-            aliases: ['tf', 'hcl'],
-            case_insensitive: false,
-            relevance: 0,
-            keywords: KEYWORDS,
-            contains: [
-              // Comments (single-line and multi-line)
-              hljs.HASH_COMMENT_MODE,
-              {
-                scope: 'comment',
-                begin: /\/\//,
-                end: /$/,
-              },
-              hljs.COMMENT('/\\*', '\\*/', {
-                contains: [
-                  {
-                    scope: 'doc',
-                    match: /@\w+/,
-                  },
-                ],
-              }),
+      {
+        scope: 'title',
+        match: /\b[A-Za-z_][0-9A-Za-z_-]*\b/,
+        relevance: 0
+      }
+    ]
+  };
 
-              // Main block keyword declarations (resource, data, module, etc.)
-              {
-                scope: 'keyword',
-                begin: /\b(terraform|provider|module|resource|data|variable|output|locals|dynamic|moved|import|backend)\b/,
-                end: /(?=\{)/,
-                relevance: 10,
-                contains: [
-                  {
-                    scope: 'string',
-                    begin: '"',
-                    end: '"',
-                    contains: [
-                      {
-                        scope: 'string.escape',
-                        match: /\\./,
-                      },
-                    ],
-                  },
-                  {
-                    scope: 'title',
-                    match: /[a-z_][a-z0-9_-]*/i,
-                  },
-                ],
-              },
-
-              // Nested blocks
-              BLOCK,
-
-              // Strings
-              DOUBLE_QUOTED_STRING,
-              HEREDOC,
-
-              // Numbers
-              NUMBER,
-
-              // Function calls
-              FUNCTION_CALL,
-
-              // Resource references (var.foo, data.aws_instance.example.id)
-              RESOURCE_REFERENCE,
-
-              // Attribute-value pairs
-              ATTRIBUTE_VALUE_PAIR,
-
-              // Keywords with high relevance for language detection
-              {
-                scope: 'keyword',
-                match: /\b(?:for_each|count|depends_on|lifecycle|sensitive|dynamic|moved|import)\b/,
-                relevance: 8,
-              },
-
-              // Variable prefix
-              {
-                scope: 'variable.language',
-                match: /\b(?:var|local|module|data|resource)\b/,
-                relevance: 5,
-              },
-
-              // Operators
-              {
-                scope: 'operator',
-                match: /[+\-*/%<>=!&|?:~]/,
-              },
-
-              // Punctuation
-              {
-                scope: 'punctuation',
-                match: /[{}\[\](),=.]/,
-              },
-
-              // Generic identifiers
-              {
-                scope: 'variable',
-                match: /\b[a-z_][a-z0-9_]*\b/i,
-              },
-            ],
-          };
-        }
+  const OBJECT = {
+    begin: /\{/,
+    end: /\}/,
+    contains: [
+      'self',
+      ATTRIBUTE,
+      FUNCTION_CALL,
+      REFERENCE_PREFIX,
+      QUOTED_STRING,
+      HEREDOC,
+      NUMBER,
+      INTERPOLATION,
+      {
+        scope: 'operator',
+        match: /=>|==|!=|>=|<=|&&|\|\||[+\-*/%?:.=<>]/,
+        relevance: 0
       },
+      {
+        scope: 'punctuation',
+        match: /[\[\](),]/,
+        relevance: 0
+      }
+    ].concat(COMMENT_MODES)
+  };
+
+  return {
+    name: 'Terraform',
+    aliases: ['tf', 'hcl'],
+    keywords: KEYWORDS,
+    contains: [
+      BLOCK_HEADER,
+      ATTRIBUTE,
+      FUNCTION_CALL,
+      REFERENCE_PREFIX,
+      QUOTED_STRING,
+      HEREDOC,
+      NUMBER,
+      OBJECT,
+      {
+        scope: 'operator',
+        match: /=>|==|!=|>=|<=|&&|\|\||[+\-*/%?:.=<>]/,
+        relevance: 0
+      },
+      {
+        scope: 'punctuation',
+        match: /[\[\](),]/,
+        relevance: 0
+      }
+    ].concat(COMMENT_MODES)
+  };
+}
+
+module.exports = terraform;
+module.exports.default = terraform;
