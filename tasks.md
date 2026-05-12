@@ -48,6 +48,6 @@
 - [x] Validate with highlight.js integration
 
 ## 7. Integration & Distribution
-- [ ] Test with highlight.js library (both import methods)
+- [x] Test with highlight.js library (both import methods)
 - [ ] Package for npm/distribution
 - [ ] Optional: Submit to official highlight.js repository

@@ -1,4 +1,5 @@
 const assert = require('assert');
+const { spawnSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 
@@ -105,14 +106,35 @@ function runIntegrationCheck() {
   assertContains(result.value, 'hljs-string', 'integration highlight output');
 }
 
+function runImportMethodChecks() {
+  const scripts = [
+    path.join(__dirname, 'integration-require.js'),
+    path.join(__dirname, 'integration-import.mjs')
+  ];
+
+  for (const script of scripts) {
+    const result = spawnSync(process.execPath, [script], {
+      cwd: path.join(__dirname, '..'),
+      encoding: 'utf8'
+    });
+
+    assert.strictEqual(
+      result.status,
+      0,
+      `${path.basename(script)} failed:\n${result.stderr || result.stdout}`
+    );
+  }
+}
+
 function runSuite() {
   runExplicitHighlightChecks();
   runAutoDetectionChecks();
   runAliasChecks();
   runIntegrationCheck();
+  runImportMethodChecks();
 
   console.log(`Validated ${FIXTURE_SPECS.length} Terraform fixtures.`);
-  console.log('Explicit highlighting, auto-detection, aliases, and integration checks passed.');
+  console.log('Explicit highlighting, auto-detection, aliases, import methods, and integration checks passed.');
 }
 
 function runAndReport() {
